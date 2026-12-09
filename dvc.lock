@@ -78,10 +78,14 @@ stages:
       size: 7924547
     - path: src/eval.py
       hash: md5
-      md5: 7537c4d6d89886619f2743b565369c1e
-      size: 1742
+      md5: 31ac598b03b39c587cb76a9638a77634
+      size: 1908
     outs:
     - path: reports/metrics.json
       hash: md5
       md5: be86796250f4b7d90871ef5b16f0a4c4
       size: 166
+    - path: reports/predictions.csv
+      hash: md5
+      md5: f1d4d049b6681ef50ba1e2f36a18cb64
+      size: 4120
