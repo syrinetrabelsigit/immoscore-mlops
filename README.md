@@ -11,6 +11,11 @@ collègue, sur une autre machine et à plusieurs mois d'intervalle, doit
 obtenir le même modèle et les mêmes métriques à partir du même code et des
 mêmes données.
 
+## Règle de promotion
+Un modèle est promu seulement si : RMSE de test <= 35000 et
+erreur du quartile le moins cher <= 1.5 x erreur globale
+(valeurs dans `params.yaml`, bloc `promotion`).
+
 ## Ce que fait le projet
 
 1. **Préparation** : conserve les variables numériques les plus corrélées
