@@ -12,6 +12,7 @@ stages:
   train:
     cmd: python src/train.py
     deps: [src/train.py, data/split]
+    params: [train.model, train.seed]
     outs: [models/model.pkl]
   evaluate:
     cmd: python src/eval.py
