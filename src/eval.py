@@ -39,7 +39,9 @@ def main():
     with mlflow.start_run():
         mlflow.log_params(flat_params)
         mlflow.log_metrics(flat_metrics)      # rmse_train, r2_train, rmse_test, r2_test
-        mlflow.sklearn.log_model(model, name="model")
+        mlflow.sklearn.log_model(
+            model, name="model",
+            skops_trusted_types=["sklearn.tree._tree.Tree"])
         mlflow.set_tag("git_commit", sha)     # la soudure avec le chapitre 2
         mlflow.log_artifact("dvc.lock")
 
