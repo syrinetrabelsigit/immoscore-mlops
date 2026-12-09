@@ -7,3 +7,6 @@ split:
 train:
   model: foret_aleatoire  # l'autre valeur : foret_aleatoire
   seed: 42
+promotion:
+  rmse_max: 35000
+  ratio_quartile_max: 1.5

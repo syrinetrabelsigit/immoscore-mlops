@@ -19,12 +19,15 @@ def metrics(model, X, y):
 def main():
     with open("models/model.pkl", "rb") as f:
         model = pickle.load(f)
+    Path("reports").mkdir(exist_ok=True)
     res = {}
     for name in ["train", "test"]:
         X = pd.read_csv(f"data/split/X_{name}.csv")
         y = pd.read_csv(f"data/split/y_{name}.csv").squeeze("columns")
         res[name] = metrics(model, X, y)
-    Path("reports").mkdir(exist_ok=True)
+        if name == "test":
+            pd.DataFrame({"reel": y.values, "prevu": model.predict(X)}).to_csv(
+                "reports/predictions.csv", index=False)
     with open("reports/metrics.json", "w") as f:
         json.dump(res, f, indent=2)
     print(json.dumps(res, indent=2))
